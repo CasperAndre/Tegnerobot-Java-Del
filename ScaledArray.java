@@ -44,7 +44,7 @@ public class ScaledArray{
             }
         }
 
-        grayscale = grayscale/(width/pictureBool.length * height/pictureBool[0].length);
+        grayscale = grayscale/(pixelAmount*pixelAmount);
         
         if (grayscale < 125){
             return 1;

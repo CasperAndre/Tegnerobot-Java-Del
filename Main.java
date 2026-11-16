@@ -10,7 +10,7 @@ public class Main{
     public static void main (String[] args) throws IOException
     {
         //The path for the image to be processed
-        String pathName = "images\\coolGuys.png";
+        String pathName = "images\\reach.png";
         
         //Creates a new edgedetector with the chosen image
         EdgeDetector edge = new EdgeDetector(pathName);
@@ -27,8 +27,14 @@ public class Main{
         //Saves the clean image in the "clean_images" folder
         ImageIO.write(cleanImage, "png", new File("clean_" + pathName));
 
+        //Dilates the clean image
+        BufferedImage dilatedImage = Dilation.dilation("clean_" + pathName);
+
+        //Saves the dilated image in the "dilated_images" folder
+        ImageIO.write(dilatedImage, "png", new File("dilated_" + pathName));
+
         //Creates a two-dimensional int-array based on the clean image, the function is also given a width and height as input
-        int[][] finalArray = ScaledArray.convertToArray(new Picture("clean_" + pathName), 50, 50);  
+        int[][] finalArray = ScaledArray.convertToArray(new Picture("clean_" + pathName), 500, 500);  
 
         //Creates a arraylist of arraylists to store the commands in an ordered manner
         ArrayList<ArrayList<String>> syntaxList = new ArrayList<ArrayList<String>>();

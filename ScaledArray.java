@@ -21,7 +21,7 @@ public class ScaledArray{
         //For each element in pictureBool, set the value to 1 or 0, using the "intensityPixelcluster" function
         for (int i = 0; i < pictureBool.length; i++){
             for (int j = 0; j < pictureBool[0].length; j++){
-                pictureBool[j][i] = intensityPixelcluster(picture, height, width, pictureBool, pixelAmount, i, j);
+                pictureBool[i][j] = intensityPixelcluster(picture, height, width, pictureBool, pixelAmount, i, j);
             }
         }
         return pictureBool;

@@ -10,7 +10,7 @@ public class Main{
     public static void main (String[] args) throws IOException
     {
         //The path for the image to be processed
-        String pathName = "images\\kirby.png";
+        String pathName = "images\\shape.png";
         
         //Creates a new edgedetector with the chosen image
         EdgeDetector edge = new EdgeDetector(pathName);
@@ -41,10 +41,27 @@ public class Main{
 
         //Adds an arraylist of commands to syntaxList for each line in finalArray.
         for(int i = 0; i < finalArray.length; i++){
-            syntaxList.add(Syntax.toSegments(finalArray, i));
-        }     
+            syntaxList.add(SyntaxV2.toSegments(finalArray, i));
+        }
+
+        //Remove empty elements
+        for(int i = syntaxList.size()-1; i > 0; i--){
+            if(syntaxList.get(i).isEmpty()){
+                syntaxList.remove(i);
+            }
+        }
         
         //Run the send() function using the list of commands, IP and port.
         SendToPLC.send(syntaxList, "127.0.0.1", 12345); 
+    
+        /*
+        for (int i = 0; i < syntaxList.size(); i++) {
+            System.out.println(syntaxList.get(i));
+        }
+        
+        for(int i = 0; i < finalArray.length; i++){
+            System.out.println(Arrays.toString(finalArray[i]));
+        }
+        */
     }
 }

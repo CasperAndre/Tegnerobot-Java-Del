@@ -36,7 +36,7 @@ public class Syntax {
                 }
             }
             //Adds the command to go down one line
-            segmentList.add(segment + "U0," + (line + 1) + "|");
+            segmentList.add(segment + "0," + (line + 1) + "|");
             return segmentList;
         }
     }

@@ -11,6 +11,13 @@ public class PictureCleanUp{
         Color white = new Color(255, 255, 255);
         Color black = new Color(0, 0, 0);
 
+        //Paint the whole new picture white first, so pixels the loop below skips are not black
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                picture1.set(x, y, white);
+            }
+        }
+
         for (int y = 2; y < height; y++) {
             for (int x = 2; x < width; x++) {
                 // get 5-by-5 array of colors in neighborhood

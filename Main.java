@@ -10,7 +10,7 @@ public class Main{
     public static void main (String[] args) throws IOException
     {
         //The path for the image to be processed
-        String pathName = "images\\reach.png";
+        String pathName = "images\\HD_Charizard.png";
         
         //Creates a new edgedetector with the chosen image
         EdgeDetector edge = new EdgeDetector(pathName);
@@ -34,13 +34,13 @@ public class Main{
         ImageIO.write(dilatedImage, "png", new File("dilated_" + pathName));
 
         //Creates a two-dimensional int-array based on the dilated image, the function is also given a width and height as input
-        int[][] finalArray = ScaledArray.convertToArray(new Picture("dilated_" + pathName), 650, 550);  
+        int[][] finalArray = ScaledArray.convertToArray(new Picture("dilated_" + pathName), 100, 100);  
 
         //Creates a arraylist of arraylists to store the commands in an ordered manner
         ArrayList<ArrayList<String>> syntaxList = new ArrayList<ArrayList<String>>();
 
         //Adds an arraylist of commands to syntaxList for each line in finalArray.
-        for(int i = 0; i < finalArray.length; i++){
+        for(int i = 0; i < finalArray[0].length; i++){ // Added [0].length to avoid index out of bounds error
             syntaxList.add(SyntaxV2.toSegments(finalArray, i));
         }
 
@@ -52,13 +52,14 @@ public class Main{
         }
         
         //Run the send() function using the list of commands, IP and port.
-        SendToPLC.send(syntaxList, "127.0.0.1", 12345); 
+         SendToPLC.send(syntaxList, "192.168.1.5", 12345); 
     
-        /*
+        /* 
         for (int i = 0; i < syntaxList.size(); i++) {
             System.out.println(syntaxList.get(i));
         }
         
+
         for(int i = 0; i < finalArray.length; i++){
             System.out.println(Arrays.toString(finalArray[i]));
         }

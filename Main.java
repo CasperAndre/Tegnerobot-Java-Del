@@ -59,10 +59,16 @@ public class Main{
             System.out.println(syntaxList.get(i));
         }
         
-
         for(int i = 0; i < finalArray.length; i++){
             System.out.println(Arrays.toString(finalArray[i]));
         }
+        
+        //Counts the total number of commands in all lines
+        int totalCommands = 0;
+        for (ArrayList<String> line : syntaxList) {
+            totalCommands = totalCommands + line.size();
+        }
+        System.out.println("Number of commands: " + totalCommands);
         */
     }
 }

@@ -1,41 +1,40 @@
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Syntax {
     public static ArrayList<String> toSegments(int[][] drawingArray, int line) {
-        int width = drawingArray.length;
+        int width = drawingArray.length; 
         ArrayList<String> segmentList = new ArrayList<String>();
-        String segment = "";
-        if(line == 0) {segmentList.add("U0,0|");}
+        int x = 0;
 
-        if (line%2 == 0) {
-            for (int x = 0; x < width; x++) {
-                if (x == width - 1 || drawingArray[x + 1][line] != drawingArray[x][line]) {
-                    if (drawingArray[x][line] == 1) {
-                        segment = "D";
-                    } 
-                    else {
-                        segment = "U";
-                    }
-                    segmentList.add(segment + (x + 1) + "," + line + "|");
+        while(x < width){
+
+            //Get the start and end point for a line of 1's
+            if(drawingArray[x][line] == 1){ 
+                segmentList.add("U"+x+","+line+"|");
+                while(x + 1 < width && drawingArray[x + 1][line] != 0){
+                    x++;
+                }
+                segmentList.add("D"+(x+1)+","+line+"|");
+            }
+            x++;
+        }
+
+        //If the line is odd numbered
+        if(line%2 == 1){
+            //Flip the order of the commands
+            Collections.reverse(segmentList);
+
+            //Replace all "D" with "U" and vice versa
+            for(int i = 0; i < segmentList.size(); i++){
+                if(segmentList.get(i).contains("D")){
+                    segmentList.set(i, segmentList.get(i).replace("D", "U"));
+                }
+                else{
+                    segmentList.set(i, segmentList.get(i).replace("U", "D"));
                 }
             }
-            segmentList.add("U" + width + "," + (line + 1) + "|");
-            return segmentList;
         }
-        else {
-            for (int x = width - 1; x >= 0; x--) {
-                if (x == 0 || drawingArray[x - 1][line] != drawingArray[x][line]) {
-                    if (drawingArray[x][line] == 1) {
-                            segment = "D";
-                    } 
-                    else {
-                        segment = "U";
-                    }
-                    segmentList.add(segment + x + "," + line + "|");
-                }
-            }
-            segmentList.add(segment + "U0," + (line + 1) + "|");
-            return segmentList;
-        }
+        return segmentList;
     }
 }

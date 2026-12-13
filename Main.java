@@ -41,7 +41,7 @@ public class Main{
 
         //Adds an arraylist of commands to syntaxList for each line in finalArray.
         for(int i = 0; i < finalArray[0].length; i++){ // Added [0].length to avoid index out of bounds error
-            syntaxList.add(SyntaxV2.toSegments(finalArray, i));
+            syntaxList.add(Syntax.toSegments(finalArray, i));
         }
 
         //Remove empty elements

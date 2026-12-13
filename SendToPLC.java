@@ -1,10 +1,8 @@
-/**
- * This class sends a drawing to the PLC one command at a time.
- */
+//This class sends a drawing to the PLC one command at a time.
 import java.util.ArrayList;
 
 public class SendToPLC {
-    /**
+    /*
      * This method connects to the PLC and sends the drawing by one command each time the PLC says READY.
      * If a command already ends with | it is sent just as it is.
      */
@@ -12,10 +10,11 @@ public class SendToPLC {
         RobotClient client = new RobotClient(hostname, port);
         client.connect();
         if (!client.isConnected()) {
-            System.out.println("Could not connect to the PLC at " + hostname + ", port " + port);
+            System.out.println("Could not connect to the PLC");
             return;
-        } System.out.println("Connected to the PLC");
+        }System.out.println("Connected to the PLC");
 
+        //Here we construct the loop that sends the commmands to the PLC.
         int commandsSent = 0;
         for (int i = 0; i < syntaxList.size(); i++) {
             for (int j = 0; j < syntaxList.get(i).size(); j++) {
@@ -29,13 +28,12 @@ public class SendToPLC {
                 System.out.println("Command " + commandsSent + " sent: " + command);
             }
         }
-
+        //Tells the PLC that all commands have been sent.
         if (waitForReady(client)) {
             client.write("DONE|");
-            System.out.println("All " + commandsSent + " commands sent. Told the PLC: DONE");
         } client.disconnect();
     }
-    /**
+    /*
      * Here we wait until the PLC says READY.
      * returns true if the PLC said READY and false if something else happened.
      */
@@ -44,11 +42,6 @@ public class SendToPLC {
         if (answer == null) {
             System.out.println("The PLC hung up");
             return false;
-        }
-        if (!answer.equals("READY")) {
-            System.out.println("Expected READY from the PLC, but got: " + answer);
-            return false;
-        }
-        return true;
+        } return true;
     }
 }

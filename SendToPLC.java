@@ -34,8 +34,8 @@ public class SendToPLC {
         } client.disconnect();
     }
     /*
-     * Here we wait until the PLC says READY.
-     * returns true if the PLC said READY and false if something else happened.
+     * Here we wait until the PLC says READY|.
+     * returns true if the PLC replies and false if something else happened.
      */
     private static boolean waitForReady(RobotClient client) {
         String answer = client.read();
